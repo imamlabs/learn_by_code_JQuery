@@ -1,0 +1,26 @@
+<!DOCTYPE html> <!-- Dokumen HTML5 -->
+    <html lang="id"> <!-- Bahasa Indonesia -->
+    <head>  <!-- bagian <head> -->
+      <meta charset="utf-8"> <!-- Encoding karakter -->
+      <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- Responsif -->
+      <title>21_jQuery_Misc_noConflict - ex1_noconflict_basic.html</title> <!-- Judul halaman -->
+      <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script> <!-- Memuat jQuery dari CDN -->
+      <style>  <!-- mulai blok <style> CSS -->
+        body { font-family: system-ui, Arial, sans-serif; padding: 20px; }  /* akhir blok aturan CSS */
+        .box { padding: 10px; border: 1px solid #ccc; margin: 8px 0; }  /* akhir blok aturan CSS */
+        .btn { padding: 8px 12px; border: 0; background:#0d6efd; color:#fff; border-radius:6px; cursor:pointer; }  /* akhir blok aturan CSS */
+        .btn + .btn { margin-left:6px; }  /* akhir blok aturan CSS */
+        .row > div { display:inline-block; padding:6px 10px; border:1px dashed #bbb; margin:4px; }  /* akhir blok aturan CSS */
+      </style>  <!-- penutup blok <style> -->
+    </head>  <!-- penutup <head> -->
+    <body>  <!-- bagian <body> (konten tampak) -->
+
+<h1>noConflict() dasar</h1>  <!-- heading/judul -->
+<div id="info" class="box">-</div>  <!-- kontainer <div> -->
+<script>  <!-- mulai blok <script> JavaScript -->
+var jq = jQuery.noConflict();                               // lepas alias $
+jq(function(){ jq("#info").text("Menggunakan alias 'jq' sebagai pengganti $"); });  // manipulasi konten atau nilai input
+</script>  <!-- penutup blok <script> -->
+
+    </body>  <!-- penutup <body> -->
+    </html>  <!-- penutup tag <html> -->

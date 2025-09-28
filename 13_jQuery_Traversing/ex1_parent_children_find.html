@@ -1,0 +1,35 @@
+<!DOCTYPE html> <!-- Dokumen HTML5 -->
+    <html lang="id"> <!-- Bahasa Indonesia -->
+    <head>  <!-- bagian <head> -->
+      <meta charset="utf-8"> <!-- Encoding karakter -->
+      <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- Responsif -->
+      <title>13_jQuery_Traversing - ex1_parent_children_find.html</title> <!-- Judul halaman -->
+      <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script> <!-- Memuat jQuery dari CDN -->
+      <style>  <!-- mulai blok <style> CSS -->
+        body { font-family: system-ui, Arial, sans-serif; padding: 20px; }  /* akhir blok aturan CSS */
+        .box { padding: 10px; border: 1px solid #ccc; margin: 8px 0; }  /* akhir blok aturan CSS */
+        .btn { padding: 8px 12px; border: 0; background:#0d6efd; color:#fff; border-radius:6px; cursor:pointer; }  /* akhir blok aturan CSS */
+        .btn + .btn { margin-left:6px; }  /* akhir blok aturan CSS */
+        .row > div { display:inline-block; padding:6px 10px; border:1px dashed #bbb; margin:4px; }  /* akhir blok aturan CSS */
+      </style>  <!-- penutup blok <style> -->
+    </head>  <!-- penutup <head> -->
+    <body>  <!-- bagian <body> (konten tampak) -->
+
+<h1>Dasar Traversing</h1> <!-- Judul -->
+<div id="root" class="box"> <!-- Kontainer root -->
+  <p class="a">A</p> <!-- Anak 1 -->
+  <p class="b">B <span>span</span></p> <!-- Anak 2 dengan span -->
+</div>  <!-- elemen HTML -->
+<button class="btn" id="btn">Demo</button> <!-- Tombol -->
+<script>  <!-- mulai blok <script> JavaScript -->
+$(function(){                                              // Saat DOM siap
+  $("#btn").on("click", function(){                        // Klik tombol
+    $("#root").children(".b").css("background","#eef");    // children(): ambil anak langsung dengan class .b
+    $("#root").find("span").css("color","red");            // find(): cari descendant 'span' di bawah #root
+    $("#root").parent().css("border-color","#0d6efd");     // parent(): akses induk dari #root (di sini body)
+  });                                                      // Tutup handler
+});                                                        // Tutup ready
+</script>  <!-- penutup blok <script> -->
+
+    </body>  <!-- penutup <body> -->
+    </html>  <!-- penutup tag <html> -->

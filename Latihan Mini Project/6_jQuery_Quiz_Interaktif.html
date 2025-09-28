@@ -1,0 +1,81 @@
+<!DOCTYPE html>  <!-- deklarasi tipe dokumen HTML5 -->
+    <html lang="id">  <!-- tag root <html> -->
+    <head>  <!-- bagian <head> -->
+      <meta charset="utf-8">  <!-- metadata dokumen -->
+      <meta name="viewport" content="width=device-width, initial-scale=1">  <!-- metadata dokumen -->
+      <title>6 jQuery Quiz Interaktif.html</title>  <!-- judul halaman -->
+      <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>  <!-- mulai blok <script> JavaScript -->
+      <style>  <!-- mulai blok <style> CSS -->
+        :root { --primary:#0d6efd; --muted:#f8f9fa; }  /* akhir blok aturan CSS */
+        body { font-family: system-ui, Arial, sans-serif; padding: 24px; }  /* akhir blok aturan CSS */
+        .row { display:flex; gap:12px; flex-wrap:wrap; }  /* akhir blok aturan CSS */
+        .card { border:1px solid #ddd; border-radius:10px; padding:14px; background:white; box-shadow:0 1px 2px rgba(0,0,0,.04); }  /* akhir blok aturan CSS */
+        .btn { padding:8px 12px; border:0; border-radius:8px; background:var(--primary); color:white; cursor:pointer; }  /* akhir blok aturan CSS */
+        input[type=text], input[type=number] { padding:8px 10px; border:1px solid #ccc; border-radius:8px; }  /* akhir blok aturan CSS */
+        ul.list { list-style:none; padding:0; margin:0; }  /* akhir blok aturan CSS */
+        ul.list li { padding:8px 10px; border:1px solid #eee; border-radius:8px; margin:6px 0; display:flex; justify-content:space-between; align-items:center; }  /* akhir blok aturan CSS */
+        .muted { color:#666; font-size:.9em; }  /* akhir blok aturan CSS */
+        table { border-collapse:collapse; width:100%; }  /* akhir blok aturan CSS */
+        th, td { padding:8px 10px; border:1px solid #eee; text-align:left; }  /* akhir blok aturan CSS */
+        th.sortable { cursor:pointer; }  /* akhir blok aturan CSS */
+        .tab-buttons button { background:#eee; color:#333; }  /* akhir blok aturan CSS */
+        .tab-buttons button.active { background:var(--primary); color:#fff; }  /* akhir blok aturan CSS */
+        .accordion .item { border:1px solid #ddd; border-radius:8px; margin:8px 0; overflow:hidden; }  /* akhir blok aturan CSS */
+        .accordion .head { background:#f7f7f7; padding:10px; cursor:pointer; }  /* akhir blok aturan CSS */
+        .accordion .body { display:none; padding:10px; }  /* akhir blok aturan CSS */
+        .correct { background:#eafbea; }  /* akhir blok aturan CSS */
+        .wrong { background:#ffe8e8; }  /* akhir blok aturan CSS */
+      </style>  <!-- penutup blok <style> -->
+    </head>  <!-- penutup <head> -->
+    <body>  <!-- bagian <body> (konten tampak) -->
+
+<h1>Kuis jQuery — 5 Soal</h1>  <!-- heading/judul -->
+<div class="card" id="quiz">  <!-- kontainer <div> -->
+  <ol>  <!-- daftar (ul/ol) -->
+    <li>Selektor jQuery untuk elemen dengan id <code>main</code> adalah…  <!-- item daftar -->
+      <div><label><input type="radio" name="q1" value="a"> $('main')</label></div>  <!-- kontainer <div> -->
+      <div><label><input type="radio" name="q1" value="b"> $('#main')</label></div>  <!-- kontainer <div> -->
+      <div><label><input type="radio" name="q1" value="c"> $('.main')</label></div>  <!-- kontainer <div> -->
+    </li>  <!-- elemen HTML -->
+    <li>Metode untuk menjalankan kode setelah DOM siap adalah…  <!-- item daftar -->
+      <div><label><input type="radio" name="q2" value="a"> $(window).on('load', ...)</label></div>  <!-- kontainer <div> -->
+      <div><label><input type="radio" name="q2" value="b"> $(function(){ ... })</label></div>  <!-- kontainer <div> -->
+      <div><label><input type="radio" name="q2" value="c"> $.ajax(...)</label></div>  <!-- kontainer <div> -->
+    </li>  <!-- elemen HTML -->
+    <li>Untuk menyembunyikan elemen dengan animasi pudar kita pakai…  <!-- item daftar -->
+      <div><label><input type="radio" name="q3" value="a"> hide()</label></div>  <!-- kontainer <div> -->
+      <div><label><input type="radio" name="q3" value="b"> fadeOut()</label></div>  <!-- kontainer <div> -->
+      <div><label><input type="radio" name="q3" value="c"> slideUp()</label></div>  <!-- kontainer <div> -->
+    </li>  <!-- elemen HTML -->
+    <li>Mengambil teks murni (tanpa HTML) dari elemen adalah…  <!-- item daftar -->
+      <div><label><input type="radio" name="q4" value="a"> .html()</label></div>  <!-- kontainer <div> -->
+      <div><label><input type="radio" name="q4" value="b"> .text()</label></div>  <!-- kontainer <div> -->
+      <div><label><input type="radio" name="q4" value="c"> .val()</label></div>  <!-- kontainer <div> -->
+    </li>  <!-- elemen HTML -->
+    <li>Metode untuk mengirim permintaan GET sederhana adalah…  <!-- item daftar -->
+      <div><label><input type="radio" name="q5" value="a"> $.ajax()</label></div>  <!-- kontainer <div> -->
+      <div><label><input type="radio" name="q5" value="b"> $.get()</label></div>  <!-- kontainer <div> -->
+      <div><label><input type="radio" name="q5" value="c"> $.load()</label></div>  <!-- kontainer <div> -->
+    </li>  <!-- elemen HTML -->
+  </ol>  <!-- elemen HTML -->
+  <button class="btn" id="check">Periksa Jawaban</button>  <!-- tombol interaktif -->
+  <div id="result" class="muted">Pilih jawaban kemudian klik tombol.</div>  <!-- kontainer <div> -->
+</div>  <!-- elemen HTML -->
+<script>  <!-- mulai blok <script> JavaScript -->
+$(function(){  // pemanggilan jQuery: seleksi/aksi DOM/event/efek
+  const key = { q1:"b", q2:"b", q3:"b", q4:"b", q5:"b" };  // deklarasi variabel/konstanta
+  $("#check").on("click", function(){  // pemanggilan jQuery: seleksi/aksi DOM/event/efek
+    let score = 0;  // deklarasi variabel/konstanta
+    $("#quiz li").removeClass("correct wrong");  // pemanggilan jQuery: seleksi/aksi DOM/event/efek
+    Object.keys(key).forEach(function(q, idx){  // baris JavaScript dieksekusi
+      const selected = $(`input[name=${q}]:checked`).val();  // deklarasi variabel/konstanta
+      if(selected === key[q]){ $("#quiz li").eq(idx).addClass("correct"); score++; }  // percabangan if
+      else { $("#quiz li").eq(idx).addClass("wrong"); }  // percabangan else
+    });  // pembuka/penutup blok atau pemanggilan
+    $("#result").html(`Skor: <b>${score}</b>/5`);  // pemanggilan jQuery: seleksi/aksi DOM/event/efek
+  });  // pembuka/penutup blok atau pemanggilan
+});  // pembuka/penutup blok atau pemanggilan
+</script>  <!-- penutup blok <script> -->
+
+    </body>  <!-- penutup <body> -->
+    </html>  <!-- penutup tag <html> -->

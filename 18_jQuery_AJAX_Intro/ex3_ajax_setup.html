@@ -1,0 +1,33 @@
+<!DOCTYPE html> <!-- Dokumen HTML5 -->
+    <html lang="id"> <!-- Bahasa Indonesia -->
+    <head>  <!-- bagian <head> -->
+      <meta charset="utf-8"> <!-- Encoding karakter -->
+      <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- Responsif -->
+      <title>18_jQuery_AJAX_Intro - ex3_ajax_setup.html</title> <!-- Judul halaman -->
+      <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script> <!-- Memuat jQuery dari CDN -->
+      <style>  <!-- mulai blok <style> CSS -->
+        body { font-family: system-ui, Arial, sans-serif; padding: 20px; }  /* akhir blok aturan CSS */
+        .box { padding: 10px; border: 1px solid #ccc; margin: 8px 0; }  /* akhir blok aturan CSS */
+        .btn { padding: 8px 12px; border: 0; background:#0d6efd; color:#fff; border-radius:6px; cursor:pointer; }  /* akhir blok aturan CSS */
+        .btn + .btn { margin-left:6px; }  /* akhir blok aturan CSS */
+        .row > div { display:inline-block; padding:6px 10px; border:1px dashed #bbb; margin:4px; }  /* akhir blok aturan CSS */
+      </style>  <!-- penutup blok <style> -->
+    </head>  <!-- penutup <head> -->
+    <body>  <!-- bagian <body> (konten tampak) -->
+
+<h1>$.ajaxSetup()</h1>  <!-- heading/judul -->
+<div id="log" class="box">-</div>  <!-- kontainer <div> -->
+<button class="btn" id="btn">Request</button>  <!-- tombol interaktif -->
+<script>  <!-- mulai blok <script> JavaScript -->
+$(function(){  // pemanggilan jQuery: seleksi/aksi DOM/event/efek
+  $.ajaxSetup({ cache:false, timeout: 3000 });              // set default opsi global
+  $("#btn").click(function(){  // pemanggilan jQuery: seleksi/aksi DOM/event/efek
+    $.ajax({ url:"https://httpbin.org/delay/1" })           // pakai default setup (timeout 3s)
+      .done(function(){ $("#log").text("Sukses"); })  // manipulasi konten atau nilai input
+      .fail(function(){ $("#log").text("Gagal / timeout"); });  // manipulasi konten atau nilai input
+  });  // pembuka/penutup blok atau pemanggilan
+});  // pembuka/penutup blok atau pemanggilan
+</script>  <!-- penutup blok <script> -->
+
+    </body>  <!-- penutup <body> -->
+    </html>  <!-- penutup tag <html> -->

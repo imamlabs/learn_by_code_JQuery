@@ -1,0 +1,25 @@
+<!DOCTYPE html>  <!-- deklarasi tipe dokumen HTML5 -->
+    <html lang="id">  <!-- tag root <html> -->
+    <head>  <!-- bagian <head> -->
+      <meta charset="utf-8">  <!-- metadata dokumen -->
+      <meta name="viewport" content="width=device-width, initial-scale=1">  <!-- metadata dokumen -->
+      <title>02_jQuery_Get_Started - ex1_include_cdn.html</title>  <!-- judul halaman -->
+      <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>  <!-- mulai blok <script> JavaScript -->
+      <style>  <!-- mulai blok <style> CSS -->
+        body { font-family: system-ui, Arial, sans-serif; padding: 20px; }  /* akhir blok aturan CSS */
+        .box { padding: 10px; border: 1px solid #ccc; margin: 8px 0; }  /* akhir blok aturan CSS */
+        .btn { padding: 8px 12px; border: 0; background:#0d6efd; color:#fff; border-radius:6px; cursor:pointer; }  /* akhir blok aturan CSS */
+        .btn + .btn { margin-left:6px; }  /* akhir blok aturan CSS */
+      </style>  <!-- penutup blok <style> -->
+    </head>  <!-- penutup <head> -->
+    <body>  <!-- bagian <body> (konten tampak) -->
+
+<h1>Memuat jQuery via CDN</h1>  <!-- heading/judul -->
+<p class="box">File ini sudah memuat jQuery dari CDN pada &lt;head&gt;.</p>  <!-- paragraf teks -->
+<script>  <!-- mulai blok <script> JavaScript -->
+$(function(){ $("#status").text("jQuery terdeteksi."); });  // pemanggilan jQuery: seleksi/aksi DOM/event/efek
+</script>  <!-- penutup blok <script> -->
+<div id="status" class="box">Memeriksa...</div>  <!-- kontainer <div> -->
+
+    </body>  <!-- penutup <body> -->
+    </html>  <!-- penutup tag <html> -->

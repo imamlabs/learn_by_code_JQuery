@@ -1,0 +1,18 @@
+<!DOCTYPE html>  <!-- deklarasi tipe dokumen HTML5 -->
+<html lang="id">  <!-- tag root <html> -->
+<head>  <!-- bagian <head> -->
+  <meta charset="utf-8">  <!-- metadata dokumen -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">  <!-- metadata dokumen -->
+  <title>10_jQuery_HTML_Get_Set_Add_Remove - ex2_set_text_html_val.html</title>  <!-- judul halaman -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>  <!-- mulai blok <script> JavaScript -->
+  <style>  <!-- mulai blok <style> CSS -->
+    body { font-family: system-ui, Arial, sans-serif; padding: 20px; }  /* akhir blok aturan CSS */
+    .box { padding: 10px; border: 1px solid #ccc; margin: 8px 0; }  /* akhir blok aturan CSS */
+    .btn { padding: 8px 12px; border: 0; background:#0d6efd; color:#fff; border-radius:6px; cursor:pointer; }  /* akhir blok aturan CSS */
+    .btn + .btn { margin-left:6px; }  /* akhir blok aturan CSS */
+  </style>  <!-- penutup blok <style> -->
+</head>  <!-- penutup <head> -->
+<body>  <!-- bagian <body> (konten tampak) -->
+  <h1>Set: text/html/val</h1><p id='p' class='box'>Awal</p><input id='name' class='box'/><button class='btn' id='btn'>Set</button><script>$(function(){ $('#btn').click(function(){ $('#p').html('<i>Diubah</i>'); $('#name').val('Imam'); }); });</script>  <!-- heading/judul -->
+</body>  <!-- penutup <body> -->
+</html>  <!-- penutup tag <html> -->

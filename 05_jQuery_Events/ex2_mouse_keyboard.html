@@ -1,0 +1,18 @@
+<!DOCTYPE html>  <!-- deklarasi tipe dokumen HTML5 -->
+<html lang="id">  <!-- tag root <html> -->
+<head>  <!-- bagian <head> -->
+  <meta charset="utf-8">  <!-- metadata dokumen -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">  <!-- metadata dokumen -->
+  <title>05_jQuery_Events - ex2_mouse_keyboard.html</title>  <!-- judul halaman -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>  <!-- mulai blok <script> JavaScript -->
+  <style>  <!-- mulai blok <style> CSS -->
+    body { font-family: system-ui, Arial, sans-serif; padding: 20px; }  /* akhir blok aturan CSS */
+    .box { padding: 10px; border: 1px solid #ccc; margin: 8px 0; }  /* akhir blok aturan CSS */
+    .btn { padding: 8px 12px; border: 0; background:#0d6efd; color:#fff; border-radius:6px; cursor:pointer; }  /* akhir blok aturan CSS */
+    .btn + .btn { margin-left:6px; }  /* akhir blok aturan CSS */
+  </style>  <!-- penutup blok <style> -->
+</head>  <!-- penutup <head> -->
+<body>  <!-- bagian <body> (konten tampak) -->
+  <h1>Mouse & Keyboard</h1><input id='inp' class='box' placeholder='ketik...' /><div id='out' class='box'>-</div><script>$(function(){ $('#inp').on('keyup', function(){ $('#out').text('Ketik: ' + $(this).val()); }); });</script>  <!-- heading/judul -->
+</body>  <!-- penutup <body> -->
+</html>  <!-- penutup tag <html> -->

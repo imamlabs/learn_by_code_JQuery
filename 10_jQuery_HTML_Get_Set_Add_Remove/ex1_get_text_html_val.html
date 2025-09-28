@@ -1,0 +1,18 @@
+<!DOCTYPE html>  <!-- deklarasi tipe dokumen HTML5 -->
+<html lang="id">  <!-- tag root <html> -->
+<head>  <!-- bagian <head> -->
+  <meta charset="utf-8">  <!-- metadata dokumen -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">  <!-- metadata dokumen -->
+  <title>10_jQuery_HTML_Get_Set_Add_Remove - ex1_get_text_html_val.html</title>  <!-- judul halaman -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>  <!-- mulai blok <script> JavaScript -->
+  <style>  <!-- mulai blok <style> CSS -->
+    body { font-family: system-ui, Arial, sans-serif; padding: 20px; }  /* akhir blok aturan CSS */
+    .box { padding: 10px; border: 1px solid #ccc; margin: 8px 0; }  /* akhir blok aturan CSS */
+    .btn { padding: 8px 12px; border: 0; background:#0d6efd; color:#fff; border-radius:6px; cursor:pointer; }  /* akhir blok aturan CSS */
+    .btn + .btn { margin-left:6px; }  /* akhir blok aturan CSS */
+  </style>  <!-- penutup blok <style> -->
+</head>  <!-- penutup <head> -->
+<body>  <!-- bagian <body> (konten tampak) -->
+  <h1>Get: text/html/val</h1><p id='p' class='box'><b>Halo</b> <i>Imam</i></p><input id='name' class='box' value='Fauzy' /><button class='btn' id='btn'>Ambil</button><div id='out' class='box'>-</div><script>$(function(){ $('#btn').click(function(){ var t=$('#p').text(), h=$('#p').html(), v=$('#name').val(); $('#out').html('text: '+t+'<br>html: '+h+'<br>val: '+v); }); });</script>  <!-- heading/judul -->
+</body>  <!-- penutup <body> -->
+</html>  <!-- penutup tag <html> -->

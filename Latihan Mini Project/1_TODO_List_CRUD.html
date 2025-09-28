@@ -1,0 +1,67 @@
+<!DOCTYPE html>  <!-- deklarasi tipe dokumen HTML5 -->
+    <html lang="id">  <!-- tag root <html> -->
+    <head>  <!-- bagian <head> -->
+      <meta charset="utf-8">  <!-- metadata dokumen -->
+      <meta name="viewport" content="width=device-width, initial-scale=1">  <!-- metadata dokumen -->
+      <title>1 TODO List CRUD.html</title>  <!-- judul halaman -->
+      <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>  <!-- mulai blok <script> JavaScript -->
+      <style>  <!-- mulai blok <style> CSS -->
+        :root { --primary:#0d6efd; --muted:#f8f9fa; }  /* akhir blok aturan CSS */
+        body { font-family: system-ui, Arial, sans-serif; padding: 24px; }  /* akhir blok aturan CSS */
+        .row { display:flex; gap:12px; flex-wrap:wrap; }  /* akhir blok aturan CSS */
+        .card { border:1px solid #ddd; border-radius:10px; padding:14px; background:white; box-shadow:0 1px 2px rgba(0,0,0,.04); }  /* akhir blok aturan CSS */
+        .btn { padding:8px 12px; border:0; border-radius:8px; background:var(--primary); color:white; cursor:pointer; }  /* akhir blok aturan CSS */
+        input[type=text], input[type=number] { padding:8px 10px; border:1px solid #ccc; border-radius:8px; }  /* akhir blok aturan CSS */
+        ul.list { list-style:none; padding:0; margin:0; }  /* akhir blok aturan CSS */
+        ul.list li { padding:8px 10px; border:1px solid #eee; border-radius:8px; margin:6px 0; display:flex; justify-content:space-between; align-items:center; }  /* akhir blok aturan CSS */
+        .muted { color:#666; font-size:.9em; }  /* akhir blok aturan CSS */
+        table { border-collapse:collapse; width:100%; }  /* akhir blok aturan CSS */
+        th, td { padding:8px 10px; border:1px solid #eee; text-align:left; }  /* akhir blok aturan CSS */
+        th.sortable { cursor:pointer; }  /* akhir blok aturan CSS */
+        .tab-buttons button { background:#eee; color:#333; }  /* akhir blok aturan CSS */
+        .tab-buttons button.active { background:var(--primary); color:#fff; }  /* akhir blok aturan CSS */
+        .accordion .item { border:1px solid #ddd; border-radius:8px; margin:8px 0; overflow:hidden; }  /* akhir blok aturan CSS */
+        .accordion .head { background:#f7f7f7; padding:10px; cursor:pointer; }  /* akhir blok aturan CSS */
+        .accordion .body { display:none; padding:10px; }  /* akhir blok aturan CSS */
+        .correct { background:#eafbea; }  /* akhir blok aturan CSS */
+        .wrong { background:#ffe8e8; }  /* akhir blok aturan CSS */
+      </style>  <!-- penutup blok <style> -->
+    </head>  <!-- penutup <head> -->
+    <body>  <!-- bagian <body> (konten tampak) -->
+
+<h1>Mini Proyek 1 — TODO List (CRUD + Filter)</h1>  <!-- heading/judul -->
+<div class="card">  <!-- kontainer <div> -->
+  <div class="row">  <!-- kontainer <div> -->
+    <input id="todo-input" type="text" placeholder="Tulis tugas..." />  <!-- input form -->
+    <button class="btn" id="add">Tambah</button>  <!-- tombol interaktif -->
+  </div>  <!-- elemen HTML -->
+  <div class="row" style="margin-top:8px">  <!-- kontainer <div> -->
+    <input id="filter" type="text" placeholder="Filter tugas..." />  <!-- input form -->
+    <span class="muted"><span id="counter">0</span> item</span>  <!-- elemen HTML -->
+  </div>  <!-- elemen HTML -->
+  <ul id="list" class="list" style="margin-top:10px"></ul>  <!-- daftar (ul/ol) -->
+</div>  <!-- elemen HTML -->
+<script>  <!-- mulai blok <script> JavaScript -->
+$(function(){  // pemanggilan jQuery: seleksi/aksi DOM/event/efek
+  function updateCounter(){ $("#counter").text($("#list li").length); }  // mendefinisikan fungsi
+  function addItem(txt){  // mendefinisikan fungsi
+    if(!txt) return;  // percabangan if
+    const li = $("<li>")  // deklarasi variabel/konstanta
+      .append($("<span>").text(txt))  // manipulasi konten atau nilai input
+      .append($("<div>").append(  // menyisipkan elemen ke DOM
+        $('<button class="btn">Selesai</button>').on("click", function(){ $(this).closest("li").toggleClass("done"); }),  // pemanggilan jQuery: seleksi/aksi DOM/event/efek
+        $('<button class="btn" style="background:#dc3545">Hapus</button>').on("click", function(){ $(this).closest("li").remove(); updateCounter(); })  // pemanggilan jQuery: seleksi/aksi DOM/event/efek
+      ));  // baris JavaScript dieksekusi
+    $("#list").append(li); updateCounter();  // pemanggilan jQuery: seleksi/aksi DOM/event/efek
+  }  // pembuka/penutup blok atau pemanggilan
+  $("#add").on("click", function(){ addItem($("#todo-input").val().trim()); $("#todo-input").val("").focus(); });  // pemanggilan jQuery: seleksi/aksi DOM/event/efek
+  $("#todo-input").on("keydown", function(e){ if(e.key==="Enter"){ $("#add").click(); }});  // pemanggilan jQuery: seleksi/aksi DOM/event/efek
+  $("#filter").on("input", function(){  // pemanggilan jQuery: seleksi/aksi DOM/event/efek
+    const q = $(this).val().toLowerCase();  // deklarasi variabel/konstanta
+    $("#list li").each(function(){ $(this).toggle($(this).text().toLowerCase().includes(q)); });  // pemanggilan jQuery: seleksi/aksi DOM/event/efek
+  });  // pembuka/penutup blok atau pemanggilan
+});  // pembuka/penutup blok atau pemanggilan
+</script>  <!-- penutup blok <script> -->
+
+    </body>  <!-- penutup <body> -->
+    </html>  <!-- penutup tag <html> -->

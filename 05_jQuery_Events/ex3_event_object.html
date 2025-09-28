@@ -1,0 +1,18 @@
+<!DOCTYPE html>  <!-- deklarasi tipe dokumen HTML5 -->
+<html lang="id">  <!-- tag root <html> -->
+<head>  <!-- bagian <head> -->
+  <meta charset="utf-8">  <!-- metadata dokumen -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">  <!-- metadata dokumen -->
+  <title>05_jQuery_Events - ex3_event_object.html</title>  <!-- judul halaman -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>  <!-- mulai blok <script> JavaScript -->
+  <style>  <!-- mulai blok <style> CSS -->
+    body { font-family: system-ui, Arial, sans-serif; padding: 20px; }  /* akhir blok aturan CSS */
+    .box { padding: 10px; border: 1px solid #ccc; margin: 8px 0; }  /* akhir blok aturan CSS */
+    .btn { padding: 8px 12px; border: 0; background:#0d6efd; color:#fff; border-radius:6px; cursor:pointer; }  /* akhir blok aturan CSS */
+    .btn + .btn { margin-left:6px; }  /* akhir blok aturan CSS */
+  </style>  <!-- penutup blok <style> -->
+</head>  <!-- penutup <head> -->
+<body>  <!-- bagian <body> (konten tampak) -->
+  <h1>Objek Event</h1><div id='area' class='box' style='height:80px;'>Gerakkan mouse di sini</div><div id='pos' class='box'>x: -, y: -</div><script>$(function(){ $('#area').on('mousemove', function(e){ $('#pos').text('x: ' + e.pageX + ', y: ' + e.pageY); }); });</script>  <!-- heading/judul -->
+</body>  <!-- penutup <body> -->
+</html>  <!-- penutup tag <html> -->
